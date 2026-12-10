@@ -1,40 +1,47 @@
-class Solution(object):
+class Solution:
     def score(self, cards, x):
+        # x? cards grouped by their second character
+        left = [0] * 10
 
-        cnt1 = [0] * 26
-        cnt2 = [0] * 26
-        cnt3 = 0
+        # ?x cards grouped by their first character
+        right = [0] * 10
 
-        for card in cards:
+        # Number of xx cards
+        common = 0
 
-            if x not in card:
-                continue
+        for a, b in cards:
+            if a == x and b == x:
+                common += 1
 
-            if card[0] == x and card[1] == x:
-                cnt3 += 1
+            elif a == x:
+                left[ord(b) - ord('a')] += 1
 
-            elif card[0] == x:
-                cnt1[ord(card[1]) - ord('a')] += 1
+            elif b == x:
+                right[ord(a) - ord('a')] += 1
 
-            else:
-                cnt2[ord(card[0]) - ord('a')] += 1
+        left_total = sum(left)
+        right_total = sum(right)
 
-        total1 = sum(cnt1)
-        total2 = sum(cnt2)
-
-        mx1 = max(cnt1)
-        mx2 = max(cnt2)
-
-        pair1 = min(total1 - mx1, total1 // 2)
-        pair2 = min(total2 - mx2, total2 // 2)
-
-        pair3 = min(
-            (total1 - 2 * pair1) + (total2 - 2 * pair2),
-            cnt3
+        # Maximum pairs we can make inside each group
+        # without using any xx cards
+        left_pairs = min(
+            left_total // 2,
+            left_total - max(left)
         )
 
-        return (
-            pair1 + pair2 + pair3
-            + min(pair1 + pair2, (cnt3 - pair3) // 2)
+        right_pairs = min(
+            right_total // 2,
+            right_total - max(right)
         )
-        
+
+        total = left_total + right_total
+        normal_pairs = left_pairs + right_pairs
+
+        # 1. Every pair needs a non-xx card
+        # 2. Every pair needs two cards
+        # 3. Each xx card can add at most one extra pair
+        return min(
+            total,
+            (total + common) // 2,
+            normal_pairs + common
+        )
