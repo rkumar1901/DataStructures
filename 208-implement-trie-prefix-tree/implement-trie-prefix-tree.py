@@ -27,8 +27,8 @@ class Trie(object):
         for ch in word:
             if ch not in curr.children:
                 return False
-            
-            curr = curr.children[ch]
+            else:
+                curr = curr.children[ch]
 
         return curr.isWord
 
@@ -38,8 +38,8 @@ class Trie(object):
         for ch in word:
             if ch not in curr.children:
                 return False
-            
-            curr = curr.children[ch]
+            else:
+                curr = curr.children[ch]
 
         return True
 
