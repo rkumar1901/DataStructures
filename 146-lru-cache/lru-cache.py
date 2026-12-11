@@ -19,11 +19,8 @@ class LRUCache:
 
     def remove(self, node):
 
-        next_node = node.next
-        prev_node = node.prev
-
-        prev_node.next = next_node
-        next_node.prev = prev_node
+        node.prev.next = node.next
+        node.next.prev = node.prev
 
     def insert_at_end(self,node):
 
