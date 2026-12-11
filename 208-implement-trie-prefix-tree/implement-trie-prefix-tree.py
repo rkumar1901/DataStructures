@@ -7,48 +7,42 @@ class TrieNode:
 
 class Trie(object):
 
-	def __init__(self):
-		self.root = TrieNode()
+    def __init__(self):
+        self.root = TrieNode()
 
+    def insert(self, word):
+        curr = self.root
 
-	def insert(self, word):
+        for ch in word:
+            if ch not in curr.children:
+                curr.children[ch] = TrieNode()
+        
+            curr = curr.children[ch]
+        
+        curr.isWord = True
 
-		curr = self.root
+    def search(self, word):
+        curr = self.root
 
-		for ch in word:
-			if ch not in curr.children:
-				curr.children[ch] = TrieNode()
+        for ch in word:
+            if ch not in curr.children:
+                return False
 
+            curr = curr.children[ch]
 
-			curr = curr.children[ch]
+        return curr.isWord
 
-		curr.isWord = True
+    def startsWith(self, word):
+        curr = self.root
 
+        for ch in word:
+            if ch not in curr.children:
+                return False
+            
+            curr = curr.children[ch]
 
-	def search(self, word):
+        return True
 
-		curr = self.root
-
-		for ch in word:
-			if ch not in curr.children:
-				return False
-
-			curr = curr.children[ch]
-
-		return curr.isWord
-
-
-	def startsWith(self, word):
-
-		curr = self.root
-
-		for ch in word:
-			if ch not in curr.children:
-				return False
-
-			curr = curr.children[ch]
-
-		return True 
 
         
 
