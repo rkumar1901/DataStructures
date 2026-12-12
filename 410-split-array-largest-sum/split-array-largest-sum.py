@@ -21,7 +21,6 @@ class Solution(object):
 
             if sub_array <= k:
                 right = max_sum
-
             else:
                 left = max_sum + 1
 
