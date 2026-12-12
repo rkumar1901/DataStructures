@@ -57,7 +57,6 @@ class AllOne:
 
             new_node.keys.add(key)
             self.key_map[key] = new_node
-
             curr.keys.remove(key)
 
             # Remove empty bucket
