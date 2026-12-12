@@ -15,9 +15,9 @@ class Solution:
 
                 if current_weight + weight > capacity:
                     required_days += 1
-                    current_weight = 0
-
-                current_weight += weight
+                    current_weight = weight
+                else:
+                    current_weight += weight
 
             if required_days <= days:
                 right = capacity
