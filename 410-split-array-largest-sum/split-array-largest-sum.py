@@ -4,7 +4,9 @@ class Solution(object):
         left = max(nums)
         right = sum(nums)
 
-        def can_split(max_sum):
+        while left < right:
+
+            max_sum = (left + right) // 2
 
             sub_array = 1
             curr_sum = 0
@@ -17,20 +19,17 @@ class Solution(object):
                 else:
                     curr_sum += num
 
-            return sub_array <= k
-        
-
-        while left < right:
-
-            max_sum = (left + right) // 2
-
-            if can_split(max_sum):
+            if sub_array <= k:
                 right = max_sum
 
             else:
                 left = max_sum + 1
 
         return left 
+
+
+# Time Complexity: O(N log S)
+# Space Complexity: O(1)
 
 
         
