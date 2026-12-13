@@ -9,10 +9,12 @@ class Solution(object):
         def expand(l, r, temp):
 
             while l >= 0 and r < len(s) and s[l] == s[r]:
+                
+                temp = s[l:r+1]
                 l -= 1
                 r += 1
             
-            return s[l+1:r]
+            return temp
 
         for i in range(len(s)):
 
