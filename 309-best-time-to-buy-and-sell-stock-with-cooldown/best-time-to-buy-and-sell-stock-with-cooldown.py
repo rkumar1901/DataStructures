@@ -1,34 +1,32 @@
+
 class Solution:
-    def maxProfit(self, prices: list[int]) -> int:
+    def maxProfit(self, prices: List[int]) -> int:
 
-        dp = {}  # (i, buying) -> max profit
+        n = len(prices)
 
-        def dfs(i, buying):
+        hold = [0] * n
+        sold = [0] * n
+        rest = [0] * n
 
-            # Base case
-            if i >= len(prices):
-                return 0
+        # Base cases
+        hold[0] = -prices[0]
+        sold[0] = float('-inf')
+        rest[0] = 0
 
-            # Already calculated
-            if (i, buying) in dp:
-                return dp[(i, buying)]
+        for i in range(1, n):
 
-            # Skip today
-            cooldown = dfs(i + 1, buying)
+            hold[i] = max(
+                hold[i-1],
+                rest[i-1] - prices[i]
+            )
 
-            if buying:
-                # Buy today
-                buy = dfs(i + 1, not buying) - prices[i]
+            sold[i] = hold[i-1] + prices[i]
 
-                dp[(i, buying)] = max(buy, cooldown)
+            rest[i] = max(
+                rest[i-1],
+                sold[i-1]
+            )
 
-            else:
-                # Sell today
-                sell = dfs(i + 2, not buying) + prices[i]
+        return max(sold[n-1], rest[n-1])
 
-                dp[(i, buying)] = max(sell, cooldown)
-
-            return dp[(i, buying)]
-
-        return dfs(0, True)
         
