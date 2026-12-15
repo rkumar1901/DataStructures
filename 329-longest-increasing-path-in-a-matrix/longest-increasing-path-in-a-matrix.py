@@ -1,49 +1,36 @@
-class Solution(object):
-    def longestIncreasingPath(self, matrix):
+class Solution:
+    def longestIncreasingPath(self, matrix: List[List[int]]) -> int:
 
-        rows = len(matrix)
-        cols = len(matrix[0])
+        ROWS, COLS = len(matrix), len(matrix[0])
 
-        memo = {}
+        dp = {}
 
-        def dfs(r, c):
+        def dfs(r, c, prevVal):
 
-            # Outside grid
-            if (r < 0 or r >= rows or
-                c < 0 or c >= cols):
+            if (r < 0 or r == ROWS or
+                c < 0 or c == COLS or
+                matrix[r][c] <= prevVal):
                 return 0
 
-            # Already calculated
-            if (r, c) in memo:
-                return memo[(r, c)]
+            if (r, c) in dp:
+                return dp[(r, c)]
 
-            longest = 1
+            res = 1
 
-            # Move down
-            if r + 1 < rows and matrix[r + 1][c] > matrix[r][c]:
-                longest = max(longest, 1 + dfs(r + 1, c))
+            res = max(res, 1 + dfs(r + 1, c, matrix[r][c]))
+            res = max(res, 1 + dfs(r - 1, c, matrix[r][c]))
+            res = max(res, 1 + dfs(r, c + 1, matrix[r][c]))
+            res = max(res, 1 + dfs(r, c - 1, matrix[r][c]))
 
-            # Move up
-            if r - 1 >= 0 and matrix[r - 1][c] > matrix[r][c]:
-                longest = max(longest, 1 + dfs(r - 1, c))
+            dp[(r, c)] = res
 
-            # Move right
-            if c + 1 < cols and matrix[r][c + 1] > matrix[r][c]:
-                longest = max(longest, 1 + dfs(r, c + 1))
+            return res
 
-            # Move left
-            if c - 1 >= 0 and matrix[r][c - 1] > matrix[r][c]:
-                longest = max(longest, 1 + dfs(r, c - 1))
+        ans = 0
 
-            memo[(r, c)] = longest
+        for r in range(ROWS):
+            for c in range(COLS):
+                ans = max(ans, dfs(r, c, -1))
 
-            return longest
-
-        result = 0
-
-        for r in range(rows):
-            for c in range(cols):
-                result = max(result, dfs(r, c))
-
-        return result
+        return ans
         
