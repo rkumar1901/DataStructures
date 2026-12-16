@@ -1,5 +1,5 @@
-class Solution(object):
-    def splitArray(self, nums, k):
+class Solution:
+    def splitArray(self, nums: list[int], k: int) -> int:
 
         left = max(nums)
         right = sum(nums)
@@ -7,28 +7,28 @@ class Solution(object):
         while left < right:
 
             max_sum = (left + right) // 2
-
-            sub_array = 1
-            curr_sum = 0
+            curr_num = 0
+            sub = 1
 
             for num in nums:
 
-                if curr_sum + num > max_sum:
-                    sub_array += 1
-                    curr_sum = num
+                if curr_num + num > max_sum:
+                    sub += 1
+                    curr_num = num
                 else:
-                    curr_sum += num
+                    curr_num += num
 
-            if sub_array <= k:
+            if sub <= k:
                 right = max_sum
             else:
                 left = max_sum + 1
 
-        return left 
+        return left
 
 
-# Time Complexity: O(N log S)
-# Space Complexity: O(1)
 
 
+
+            
+            
         
