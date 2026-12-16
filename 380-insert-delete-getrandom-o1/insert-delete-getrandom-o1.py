@@ -1,39 +1,33 @@
 import random
-class RandomizedSet(object):
+class RandomizedSet:
 
     def __init__(self):
         self.nums = []
-        self.index_map = {}
+        self.dic = {}
 
-    def insert(self, val):
-
-        if val in self.index_map:
+    def insert(self, val: int) -> bool:
+        if val in self.dic:
             return False
 
         self.nums.append(val)
-        self.index_map[val] = len(self.nums) - 1
+        self.dic[val] = len(self.nums) - 1
 
-        return True 
+        return True
 
-    def remove(self, val):
-        
-        if val not in self.index_map:
+    def remove(self, val: int) -> bool:
+        if val not in self.dic:
             return False
 
-        idx = self.index_map[val]
-        last_val = self.nums[-1]
-
-        self.nums[idx] = last_val
-        self.index_map[last_val] = idx
+        idx = self.dic[val]
+        self.nums[idx] = self.nums[-1]
+        self.dic[self.nums[-1]] = idx
 
         self.nums.pop()
-
-        del self.index_map[val]
+        del self.dic[val]
 
         return True
         
-
-    def getRandom(self):
+    def getRandom(self) -> int:
         return random.choice(self.nums)
         
 
