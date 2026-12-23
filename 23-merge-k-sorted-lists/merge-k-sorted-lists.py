@@ -12,26 +12,22 @@ class Solution(object):
 
         min_heap = []
 
-        # Put the first node from every list into heap
-        for i, node in enumerate(lists):
+        for idx, node in enumerate(lists):
             if node:
-                heapq.heappush(min_heap, (node.val, i, node))
+                heapq.heappush(min_heap, (node.val, idx, node))
 
         dummy = ListNode(0)
         curr = dummy
 
         while min_heap:
 
-            # Get smallest node
-            value, i, node = heapq.heappop(min_heap)
-
-            # Add it to result
+            val, idx, node = heapq.heappop(min_heap)
             curr.next = node
-            curr = curr.next 
+            curr = curr.next
 
-            # Add next node from the same list
             if node.next:
-                heapq.heappush(min_heap,(node.next.val, i, node.next))
+                heapq.heappush(min_heap, (node.next.val, idx+1, node.next))
+
 
         return dummy.next
 
