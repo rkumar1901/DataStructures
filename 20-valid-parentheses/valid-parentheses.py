@@ -1,26 +1,25 @@
-class Solution(object):
-    def isValid(self, s):
-        """
-        :type s: str
-        :rtype: bool
-        """
+class Solution:
+    def isValid(self, s: str) -> bool:
 
-        dic = {"}": "{", ")": "(", "]":"["}
+        dic = {')':'(', '}':'{', ']':'['}
+        st = []
 
-        temp = []
+        for i in s:
 
-        for ch in s:
-
-            if temp and ch in dic:         
-                
-                if dic[ch] == temp[-1]: 
-                    temp.pop()
-                    continue
-                else:
+            if st and i in dic:
+                if dic[i] != st.pop():
                     return False
+            else:
+                st.append(i)
 
-            temp.append(ch)
+        return True if not st else False
 
-        return True if not temp else False
+
+
+
+
+
+
+
 
         
