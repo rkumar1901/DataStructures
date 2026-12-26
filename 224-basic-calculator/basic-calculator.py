@@ -27,9 +27,9 @@ class Solution:
 
             elif ch == ')':
                 result += number * sign
-                number = 0
                 result *= stack.pop()
                 result += stack.pop()
+                number = 0
 
         return result + number * sign
         
