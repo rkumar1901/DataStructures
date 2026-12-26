@@ -22,6 +22,6 @@ class Solution(object):
                 prev_string, repeat = stack.pop()
                 current = prev_string + current * repeat
 
-        return "".join(current)
+        return current
 
         
