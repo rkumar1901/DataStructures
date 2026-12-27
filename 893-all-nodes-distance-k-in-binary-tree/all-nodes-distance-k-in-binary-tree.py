@@ -1,24 +1,18 @@
 # Definition for a binary tree node.
-# class TreeNode:
+# class TreeNode(object):
 #     def __init__(self, x):
 #         self.val = x
 #         self.left = None
 #         self.right = None
 
-from collections import deque
-class Solution:
-    def distanceK(self, root: TreeNode, target: TreeNode, k: int) -> List[int]:
-        """
-        :type root: TreeNode
-        :type target: TreeNode
-        :type k: int
-        :rtype: List[int]
-        """
 
+from collections import deque
+
+class Solution:
+    def distanceK(self, root, target, k):
         parent = {}
 
         def dfs(node, par):
-
             if not node:
                 return
 
@@ -29,28 +23,29 @@ class Solution:
 
         dfs(root, None)
 
-        queue = deque([(target, 0)])
+        queue = deque([target])
         visited = {target}
-
+        distance = 0
 
         while queue:
-            
-            node, distance = queue.popleft()
-
             if distance == k:
-                return [node.val for node, _ in queue] + [node.val]
+                return [node.val for node in queue]
 
-            if node.left and node.left not in visited:
-                visited.add(node.left)
-                queue.append([node.left, distance+1])
+            for _ in range(len(queue)):
+                node = queue.popleft()
 
-            if node.right and node.right not in visited:
-                visited.add(node.right)
-                queue.append([node.right, distance+1])
+                for nei in (node.left, node.right, parent[node]):
+                    if nei and nei not in visited:
+                        visited.add(nei)
+                        queue.append(nei)
 
-            if parent[node] and parent[node] not in visited:
-                visited.add(parent[node])
-                queue.append([parent[node], distance+1])
+            distance += 1
 
         return []
+
+
+
+
+
+
         
