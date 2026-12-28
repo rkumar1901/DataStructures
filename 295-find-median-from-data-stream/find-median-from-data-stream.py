@@ -7,10 +7,10 @@ class MedianFinder(object):
     def addNum(self, num):
         heapq.heappush(self.first, -num)
 
-        if self.second and -self.first[0] > self.second[0]:
+        if len(self.first) > len(self.second) + 1:
             heapq.heappush(self.second, -heapq.heappop(self.first))
 
-        if len(self.first) > len(self.second) + 1:
+        if self.second and -self.first[0] > self.second[0]:
             heapq.heappush(self.second, -heapq.heappop(self.first))
 
         if len(self.first) < len(self.second):
@@ -28,3 +28,10 @@ class MedianFinder(object):
 
 # Time complexity: O(logN)
 # Space Complexity: O(N)
+        
+
+
+# Your MedianFinder object will be instantiated and called as such:
+# obj = MedianFinder()
+# obj.addNum(num)
+# param_2 = obj.findMedian()
