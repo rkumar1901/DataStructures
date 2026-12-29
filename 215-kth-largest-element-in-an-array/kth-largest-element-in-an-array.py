@@ -7,7 +7,7 @@ class Solution:
 
         for i in range(k, len(nums)):
 
-            if h and h[0] < nums[i]:
+            if h[0] < nums[i]:
                 heapq.heapreplace(h, nums[i])
                 
         return h[0]
