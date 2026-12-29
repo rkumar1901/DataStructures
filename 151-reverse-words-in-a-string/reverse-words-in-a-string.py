@@ -8,15 +8,16 @@ class Solution:
             
             while i >= 0 and s[i] == " ":
                 i -= 1
-
+            
             if i < 0:
                 break
 
-            end = i
-            while i >= 0 and s[i] != " ":
-                i -= 1
-
-            res.append(s[i+1:end+1])
+            j = i
+            while i >=0 and s[i] != " ":
+                i -=1
+                
+            res.append(s[i+1:j+1])
+                
 
         return " ".join(res)
         
