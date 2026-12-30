@@ -1,26 +1,25 @@
 class Solution(object):
     def lengthOfLongestSubstring(self, s):
-        """
-        :type s: str
-        :rtype: int
-        """
-
+        
         l = 0
-        r = 0
+        no_dup = set()
         res = 0
-        temp = set()
 
-        while r < len(s):
- 
-            while s[r] in temp:
-                temp.remove(s[l])
-                l += 1 
+        for r in range(len(s)):
 
-            temp.add(s[r])
-            res = max(res, len(temp))
-            r += 1
+            while s[r] in no_dup:
+                no_dup.remove(s[l])
+                l += 1
+
+            res = max(res, r - l + 1)
+            no_dup.add(s[r])
 
         return res
+            
+
+            
+
+            
 
 
 
