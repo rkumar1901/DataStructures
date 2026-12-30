@@ -15,7 +15,7 @@ class Solution:
         for i in range(n):
             j = best_idx[i]
 
-            if j != -1 and digits[j] > digits[i]:
+            if digits[j] > digits[i]:
                 digits[i], digits[j] = digits[j], digits[i]
                 return int("".join(digits))
 
