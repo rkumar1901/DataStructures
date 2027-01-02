@@ -1,35 +1,35 @@
 """
 # Definition for a Node.
-class Node(object):
+class Node:
     def __init__(self, val = 0, neighbors = None):
         self.val = val
         self.neighbors = neighbors if neighbors is not None else []
 """
-from collections import deque
-class Solution(object):
-    def cloneGraph(self, node):
-        
-        if not node:
-            return None
 
-        old_to_new = {}
+from typing import Optional
+class Solution:
+    def cloneGraph(self, node: Optional['Node']) -> Optional['Node']:
+
+        if not node:
+            return
+
+        oldToNew = {}
         queue = deque([node])
 
-        old_to_new[node] = Node(node.val)
+        oldToNew[node] = Node(node.val)
 
         while queue:
 
             curr = queue.popleft()
 
-            for neighbor in curr.neighbors:
+            for nei in curr.neighbors:
 
-                if neighbor not in old_to_new:
-                    old_to_new[neighbor] = Node(neighbor.val)
-                    queue.append(neighbor)
+                if nei not in oldToNew:
 
-                old_to_new[curr].neighbors.append(
-                    old_to_new[neighbor]
-                ) 
+                    oldToNew[nei] = Node(nei.val)
+                    queue.append(nei)
 
-        return old_to_new[node] 
+                oldToNew[curr].neighbors.append(oldToNew[nei])
+
+        return oldToNew[node]
         
